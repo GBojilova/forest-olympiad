@@ -1,0 +1,248 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-bear: var(--bear);
+  --color-squirrel: var(--squirrel);
+  --color-water: var(--water);
+  --font-display: "Comfortaa", cursive;
+  --font-sans: "Nunito", sans-serif;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1.25rem;
+  --background: oklch(0.96 0.035 120);
+  --foreground: oklch(0.28 0.06 145);
+  --card: oklch(0.99 0.02 95);
+  --card-foreground: oklch(0.28 0.06 145);
+  --popover: oklch(0.99 0.02 95);
+  --popover-foreground: oklch(0.28 0.06 145);
+  --primary: oklch(0.55 0.15 145);
+  --primary-foreground: oklch(0.99 0.02 95);
+  --secondary: oklch(0.62 0.1 60);
+  --secondary-foreground: oklch(0.99 0.02 95);
+  --muted: oklch(0.9 0.04 110);
+  --muted-foreground: oklch(0.45 0.05 140);
+  --accent: oklch(0.85 0.16 85);
+  --accent-foreground: oklch(0.3 0.06 60);
+  --destructive: oklch(0.6 0.2 30);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.82 0.06 110);
+  --input: oklch(0.82 0.06 110);
+  --ring: oklch(0.55 0.15 145);
+  --bear: oklch(0.55 0.1 50);
+  --squirrel: oklch(0.68 0.16 45);
+  --water: oklch(0.7 0.1 220);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --gradient-forest: none;
+  --scene-ink: oklch(0.27 0.065 150);
+  --scene-paper: oklch(0.99 0.015 100);
+  --scene-tint: oklch(0.97 0.025 130 / 0.94);
+  --rope: oklch(0.75 0.1 75);
+  --trunk: oklch(0.48 0.09 60);
+  --leaf: oklch(0.54 0.16 140);
+  --scene-shadow: 0 8px 28px oklch(0.25 0.06 145 / 0.15);
+  --shadow-chunky: 0 6px 0 0 oklch(0.38 0.1 145);
+  --shadow-wood: 0 6px 0 0 oklch(0.42 0.08 55);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image: var(--gradient-forest);
+    background-attachment: fixed;
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; }
+}
+
+@utility btn-chunky {
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-chunky);
+  font-weight: 800;
+  transition: transform .1s, box-shadow .1s;
+  &:active { transform: translateY(4px); box-shadow: 0 2px 0 0 oklch(0.38 0.1 145); }
+}
+@utility btn-wood {
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  border: 3px solid var(--secondary);
+  box-shadow: var(--shadow-wood);
+  font-weight: 700;
+  transition: transform .1s;
+  &:active { transform: translateY(4px); }
+}
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+@utility animate-bob { animation: bob 2s ease-in-out infinite; }
+@keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-8px) } 75% { transform: translateX(8px) } }
+@utility animate-shake { animation: shake .3s ease-in-out 2; }
+@layer base {
+}
+
+.olympiad-world { position: relative; isolation: isolate; min-height: 100vh; }
+.olympiad-world > .forest-backdrop { position: fixed; z-index: -2; }
+.forest-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.forest-home { width: 100%; min-height: min(700px, 94svh); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 16px 180px; text-align: center; }
+.forest-home h1 { max-width: 720px; font-size: 48px; line-height: 1.18; color: var(--scene-ink); text-shadow: 0 2px 0 var(--scene-paper), 0 0 24px var(--scene-paper); }
+.forest-home p { color: var(--scene-ink); font-size: 18px; font-weight: 800; margin: 18px 0 24px; text-shadow: 0 1px 5px var(--scene-paper); }
+.welcome-animals { position: absolute; bottom: 20px; display: flex; align-items: end; gap: 70px; pointer-events: none; }
+.welcome-animals .forest-character { width: 150px; }
+.forest-character { display: inline-block; width: 84px; aspect-ratio: 3 / 4; flex-shrink: 0; background-size: 400% 200%; background-repeat: no-repeat; vertical-align: middle; transform-origin: center bottom; animation: character-breathe 3s ease-in-out infinite; }
+.animal-0 { background-position: 0% 0%; } .animal-1 { background-position: 33.333% 0%; animation-delay: -.8s; } .animal-2 { background-position: 66.666% 0%; } .animal-3 { background-position: 100% 0%; } .animal-4 { background-position: 0% 100%; } .animal-5 { background-position: 33.333% 100%; } .animal-6 { background-position: 66.666% 100%; } .animal-7 { background-position: 100% 100%; }
+.forest-panel { width: 100%; padding: 28px; background: var(--scene-tint); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--scene-shadow); text-align: center; animation: scene-enter .35s ease-out; }
+.forest-topbar { background: var(--scene-tint); border-radius: var(--radius); padding: 8px 14px; box-shadow: var(--scene-shadow); gap: 12px; }
+.forest-panel .btn-wood:hover .forest-character { animation: character-wave .55s ease-in-out infinite alternate; }
+.forest-score { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; font-size: 18px; font-weight: 800; }
+.forest-score > span { display: flex; align-items: center; gap: 8px; }
+.forest-score .forest-character { width: 40px; }
+.illustrated-arena { height: 260px; position: relative; overflow: hidden; border: 3px solid var(--border); border-radius: var(--radius); box-shadow: var(--scene-shadow); }
+.illustrated-arena .forest-backdrop { object-position: center 70%; }
+.arena-score { position: absolute; inset: 12px 14px auto; display: flex; justify-content: space-between; gap: 12px; font-weight: 800; }
+.arena-score > span { background: var(--scene-tint); border-radius: 8px; padding: 5px 12px; }
+.arena-score b { margin-left: 8px; color: var(--primary); }
+.tug-marker { position: absolute; left: 50%; bottom: 0; height: 50%; border-left: 3px dashed var(--scene-paper); }
+.tug-party { position: absolute; inset: auto 12% 18px; display: flex; align-items: center; transition: transform .9s ease-in-out; }
+.tug-party .forest-character { width: 110px; }
+.forest-rope { height: 9px; flex: 1; background: repeating-linear-gradient(115deg, var(--rope) 0 5px, var(--trunk) 5px 7px); position: relative; border-radius: 5px; }
+.forest-rope span { position: absolute; left: 50%; top: -5px; height: 36px; width: 12px; background: var(--destructive); border-radius: 2px; transform-origin: top; animation: ribbon-sway 2s ease-in-out infinite; }
+.pull-left { animation: pull-left 1.2s ease-in-out infinite; } .pull-right { animation: pull-right 1.2s ease-in-out infinite; }
+.forest-lanes { position: absolute; inset: 65px 18px 12px; display: grid; grid-template-rows: 1fr 1fr; gap: 8px; }
+.forest-lane { position: relative; border-bottom: 2px dashed var(--scene-paper); }
+.lane-player { position: absolute; bottom: 0; width: 80px; height: 80px; transition: left 1s ease-in-out; }
+.lane-player .forest-character { position: absolute; width: 56px; left: 12px; bottom: 0; }
+.runner { animation: run-step .4s ease-in-out infinite alternate; }
+.lane-player .paddler { bottom: 8px; width: 50px; animation: paddle-bob 1.6s ease-in-out infinite; }
+.canoe-hull { position: absolute; width: 86px; height: 20px; bottom: 0; background: var(--secondary); border: 3px solid var(--trunk); border-radius: 8px 8px 50% 50%; animation: paddle-bob 1.6s ease-in-out infinite; }
+.canoe-paddle { position: absolute; bottom: 4px; left: 55px; width: 5px; height: 46px; background: var(--rope); transform: rotate(-32deg); transform-origin: top; animation: paddle-stroke 1.6s ease-in-out infinite; }
+.canoe-paddle::after { content: ''; position: absolute; bottom: -4px; left: -4px; width: 13px; height: 20px; background: var(--rope); border-radius: 5px; }
+.finish-flag { position: absolute; right: 2px; bottom: 5px; font-size: 32px; }
+.climbing-trees { position: absolute; inset: 45px 0 0; display: flex; justify-content: center; gap: 140px; }
+.climbing-tree { position: relative; width: 65px; background: repeating-linear-gradient(95deg,var(--trunk) 0 15px,var(--secondary) 15px 20px); border-radius: 24px 24px 0 0; }
+.tree-crown { position: absolute; width: 160px; height: 70px; top: 0; left: -48px; background: var(--leaf); border-radius: 50%; box-shadow: var(--scene-shadow); }
+.tree-prize { position: absolute; top: 10px; left: 18px; font-size: 30px; }
+.climber { position: absolute; left: -10px; transition: bottom .9s ease-in-out; }
+.climber .forest-character { width: 65px; animation: climb-sway 1.7s ease-in-out infinite; }
+.result-character { width: 150px; }
+.game-heading { padding: 10px; border-radius: 8px; background: var(--scene-tint); }
+.split-game .illustrated-arena { height: 215px; }
+.split-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.split-team-panel { min-width: 0; padding: 16px; border: 4px solid var(--bear); border-radius: var(--radius); background: var(--scene-tint); box-shadow: var(--scene-shadow); text-align: center; }
+.split-team-panel.team-1 { border-color: var(--squirrel); }
+.split-team-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; text-align: left; }
+.split-team-header .forest-character { width: 52px; }
+.split-team-header h3 { font-size: 21px; line-height: 1.1; }
+.split-team-header p { color: var(--muted-foreground); font-size: 14px; font-weight: 800; margin-top: 4px; }
+.split-team-header > strong { color: var(--primary); font-size: 28px; text-align: right; white-space: nowrap; }
+.split-team-header > strong span { display: block; color: var(--muted-foreground); font-size: 12px; }
+.split-problem { min-height: 64px; display: flex; align-items: center; justify-content: center; margin: 10px 0; font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1.15; }
+.split-answer { height: 52px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; border: 3px solid var(--border); border-radius: 12px; background: var(--background); color: var(--muted-foreground); font-size: 25px; font-weight: 900; }
+.split-answer.answer-correct { border-color: var(--primary); color: var(--primary); }
+.split-answer.answer-wrong { border-color: var(--destructive); color: var(--destructive); font-size: 20px; }
+.split-keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 300px; margin: 0 auto; }
+.split-keypad .btn-wood, .split-keypad .btn-chunky { min-height: 48px; padding: 8px; font-size: 24px; touch-action: manipulation; user-select: none; }
+.split-finished { min-height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.split-finished > span { font-size: 60px; }
+.split-finished > b { font-family: var(--font-display); font-size: 26px; }
+.split-finished > p { color: var(--muted-foreground); font-weight: 800; }
+@keyframes character-breathe { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+@keyframes character-wave { from { transform: rotate(-5deg) translateY(-3px); } to { transform: rotate(5deg) translateY(-8px); } }
+@keyframes pull-left { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(-3deg) translateX(-4px); } }
+@keyframes pull-right { 0%,100% { transform: rotate(8deg); } 50% { transform: rotate(3deg) translateX(4px); } }
+@keyframes ribbon-sway { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+@keyframes run-step { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-7px) rotate(5deg); } }
+@keyframes paddle-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes paddle-stroke { 0%,100% { transform: rotate(-32deg); } 50% { transform: rotate(20deg); } }
+@keyframes climb-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes scene-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 640px) { .forest-home { min-height: 88svh; padding-bottom: 165px; } .forest-home h1 { font-size: 34px; } .forest-home p { max-width: 290px; font-size: 16px; } .welcome-animals { gap: 30px; } .welcome-animals .forest-character { width: 105px; } .forest-panel { padding: 20px 14px; } .forest-topbar > span { max-width: 180px; } .illustrated-arena { height: 230px; } .tug-party { left: 5%; right: 5%; } .tug-party .forest-character { width: 85px; } .climbing-trees { gap: 90px; } .split-game .illustrated-arena { height: 180px; } .split-panels { gap: 8px; } .split-team-panel { padding: 9px 7px; border-width: 3px; } .split-team-header { grid-template-columns: auto 1fr; gap: 5px; } .split-team-header .forest-character { width: 36px; } .split-team-header h3 { font-size: 15px; } .split-team-header p { font-size: 11px; } .split-team-header > strong { grid-column: 1 / -1; display: flex; justify-content: center; align-items: baseline; gap: 5px; font-size: 21px; } .split-team-header > strong span { display: inline; font-size: 11px; } .split-problem { min-height: 55px; margin: 5px 0; font-size: 23px; } .split-answer { height: 45px; margin-bottom: 8px; padding: 3px; font-size: 17px; } .split-answer.answer-wrong { font-size: 13px; } .split-keypad { gap: 6px; } .split-keypad .btn-wood, .split-keypad .btn-chunky { min-height: 43px; padding: 5px 2px; font-size: 20px; } .split-finished { min-height: 295px; } .split-finished > b { font-size: 18px; } }
+@media (min-width: 800px) and (max-height: 750px) { .game-main { padding-top: 10px; padding-bottom: 10px; } .game-main .forest-topbar { margin-bottom: 8px; padding-top: 5px; padding-bottom: 5px; } .game-main .game-heading { padding: 5px; } .game-main .game-heading h2 { font-size: 20px; } .split-game > * + * { margin-top: 8px; } .split-game .illustrated-arena { height: 125px; } .split-team-panel { padding: 9px 12px; } .split-team-header .forest-character { width: 38px; } .split-team-header h3 { font-size: 17px; } .split-team-header p { margin-top: 1px; font-size: 12px; } .split-problem { min-height: 42px; margin: 3px 0; font-size: 28px; } .split-answer { height: 40px; margin-bottom: 7px; font-size: 21px; } .split-keypad { gap: 5px 8px; } .split-keypad .btn-wood, .split-keypad .btn-chunky { min-height: 35px; padding: 3px 8px; font-size: 20px; } .split-finished { min-height: 260px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
