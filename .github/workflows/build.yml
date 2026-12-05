@@ -21,15 +21,10 @@ jobs:
           npm install --legacy-peer-deps
 
       - name: Build project
-        run: |
-          npm run build
-          ls -la
+        run: npm run build
 
-      - name: Upload dist artifact
+      - name: Upload public artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dist-build
-          path: |
-            dist
-            build
-          if-no-files-found: warn
+          name: forest-olympiad-public
+          path: .output/public
